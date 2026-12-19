@@ -61,14 +61,14 @@ make generate    # 从已有 schema/ 生成 Go 代码
 make help        # 列出各步骤
 ```
 
-| 步骤 | Make 目标 | 输入与输出 |
-| --- | --- | --- |
-| 0 | `make ensure-codex` | 检测操作系统和架构，确认 Codex CLI 能导出 schema。未安装时从官方 Release 下载到项目的 `.tools/codex/` |
-| 1 | `make export-schema` | 运行 `codex app-server generate-json-schema --experimental --out schema`，并将 CLI 版本写入 `schema/CODEX_VERSION` |
-| 2 | `make generate-types` | 从 schema bundle 的 `definitions` 生成 `types.gen.go`，包括结构体、枚举和联合类型 |
-| 3 | `make generate-method-names` | 从请求与通知的四份 schema 读取 `oneOf[*].properties.method.enum`，生成 `method_names.gen.go` |
-| 4 | `make generate-bindings` | 从 RPC 方法及其参数和响应定义生成 `methods.gen.go`，包括客户端方法和 `DecodeParams`。响应通常按类型命名配对，特殊映射记录在生成器的 `RESPONSES` 中 |
-| 5 | `make check` | 核对独立及 v2 bundle 的类型覆盖、四类方法及其响应映射、生成文件一致性，再运行 `go test -race ./...` 和 `go vet ./...` |
+| 步骤 | Make 目标                    | 输入与输出                                                                                                                                         |
+| ---- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | `make ensure-codex`          | 检测操作系统和架构，确认 Codex CLI 能导出 schema。未安装时从官方 Release 下载到项目的 `.tools/codex/`                                              |
+| 1    | `make export-schema`         | 运行 `codex app-server generate-json-schema --experimental --out schema`，并将 CLI 版本写入 `schema/CODEX_VERSION`                                 |
+| 2    | `make generate-types`        | 从 schema bundle 的 `definitions` 生成 `types.gen.go`，包括结构体、枚举和联合类型                                                                  |
+| 3    | `make generate-method-names` | 从请求与通知的四份 schema 读取 `oneOf[*].properties.method.enum`，生成 `method_names.gen.go`                                                       |
+| 4    | `make generate-bindings`     | 从 RPC 方法及其参数和响应定义生成 `methods.gen.go`，包括客户端方法和 `DecodeParams`。响应通常按类型命名配对，特殊映射记录在生成器的 `RESPONSES` 中 |
+| 5    | `make check`                 | 核对独立及 v2 bundle 的类型覆盖、四类方法及其响应映射、生成文件一致性，再运行 `go test -race ./...` 和 `go vet ./...`                              |
 
 Go 文件由 `internal/codegen/generate.py` 生成，需要 Python 3.10+ 和 `gofmt`。`go generate ./...` 也能从默认的 `schema/` 执行全部 Go 生成步骤。
 
