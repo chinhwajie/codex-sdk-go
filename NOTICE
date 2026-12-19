@@ -1,0 +1,11 @@
+codex-sdk-go
+
+The JSON Schema files in schema/ were exported from OpenAI Codex App Server.
+The generated Go protocol types and bindings are based on these schemas.
+
+OpenAI Codex
+Copyright 2025 OpenAI
+Licensed under the Apache License, Version 2.0.
+
+The Codex CLI version used to export the schemas is recorded in schema/CODEX_VERSION.
+Upstream source and attribution: https://github.com/openai/codex
